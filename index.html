@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Love </title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css">
+</head>
+<body>
+
+    
+    <div id="entrance-screen" class="screen active">
+        <div id="starfield"></div> <div class="portal-frame">
+            <h2 class="portal-title">عــالــــمـنـــا الـــــــخــاص</h2>
+            <p class="portal-subtitle">كـلـمــة الــســـــر هـنـا يــروحـي</p>
+            <input type="password" id="secret-key-input" placeholder="الرمز السري..." maxlength="10">
+            <button id="activate-portal-button">افــتـح ي سـمـســـم</button>
+            <p id="portal-error-message" class="error-message hidden">الرمز غير صحيح، حاولي مجدداً.</p>
+        </div>
+    </div>
+
+    
+    <div id="secret-universe-screen" class="screen">
+        
+        <div class="dream-gradient-bg"></div> <div id="romantic-elements-container"></div> <div class="universe-content">
+            <div class="glowing-heart-container">
+                <img src="image/love1.jpg" alt="صورتي وصورتك" class="reveal-photo">
+                <div class="sparkle-overlay"></div> </div>
+            
+            <h1 class="universe-title">بــــــــحـبـك يـــروحــــــــي</h1>
+            <p class="universe-message">​"يقولون أن الكون مليء بالأسرار، وأجمل أسراري هو أنتِ.
+​كل نجمة في هذا الفضاء تذكرني بلمعة عينيكِ، وكل قلب يتساقط هو نبضة من قلبي تناديكِ.
+​أردت أن أصنع لكِ عالماً خاصاً بنا، لأنكِ أنتِ العالم كله بالنسبة لي. بـــــــحــبـــك يـــــروحـــي."</p>
+        </div>
+        
+        <audio id="universe-song" src="your-song.mp3" loop></audio>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

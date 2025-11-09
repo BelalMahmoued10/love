@@ -1,0 +1,299 @@
+/* --- الإعدادات الأساسية والخطوط --- */
+html, body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* لمنع أي سكول (scroll) خارجي */
+}
+body {
+    font-family: 'Tajawal', sans-serif;
+    margin: 0;
+    overflow: hidden; 
+    background: #000000; 
+    color: #e0e0e0;
+}
+
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100vh; /* <<-- التعديل الأهم هنا */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease-in-out;
+    overflow: hidden; /* <<-- ضيف دي كمان لضمان */
+}
+.screen.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ==================== */
+/* ١. تصميم شاشة البوابة (المدخل) */
+/* ==================== */
+#entrance-screen {
+    background: #000;
+}
+
+#starfield { /* حقل النجوم لشاشة المدخل */
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: transparent; overflow: hidden; z-index: 1;
+}
+.star { /* النجوم نفسها */
+    position: absolute; background-color: white; border-radius: 50%; opacity: 0;
+    animation: twinkle 5s infinite ease-in-out alternate;
+}
+@keyframes twinkle { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0; } }
+
+.portal-frame {
+    position: relative; background: rgba(10, 0, 20, 0.7);
+    border: 2px solid rgba(150, 0, 255, 0.6); border-radius: 25px;
+    padding: 3rem; max-width: 450px; width: 90%; z-index: 2;
+    box-shadow: 0 0 50px rgba(150, 0, 255, 0.4), 0 0 100px rgba(150, 0, 255, 0.2);
+    transform: perspective(1000px) rotateY(0deg) scale(1);
+    transition: transform 2s ease-in-out, opacity 1.5s ease;
+}
+
+.portal-frame.opening {
+    transform: perspective(1000px) rotateY(90deg) scale(0.5);
+    opacity: 0; /* تختفي أثناء الدوران */
+}
+
+.portal-icon {
+    font-size: 3.5rem; color: #9932cc; margin-bottom: 1.5rem;
+    text-shadow: 0 0 15px #9932cc; animation: iconGlow 3s infinite alternate;
+}
+@keyframes iconGlow { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.1); opacity: 1; } }
+
+.portal-title { font-size: 2.2rem; color: #e0b0ff; margin-bottom: 0.8rem; }
+.portal-subtitle { font-size: 1.1rem; color: #b080d0; margin-bottom: 2rem; }
+
+#secret-key-input {
+    width: 80%; padding: 14px; border-radius: 12px;
+    border: 2px solid #9932cc; background: rgba(0, 0, 0, 0.6);
+    color: white; font-size: 1.1rem; text-align: center; margin-bottom: 1.5rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+#secret-key-input:focus {
+    outline: none; border-color: #e0b0ff;
+    box-shadow: 0 0 20px rgba(224, 176, 255, 0.5);
+}
+
+#activate-portal-button {
+    background: linear-gradient(45deg, #9932cc, #da70d6);
+    color: white; border: none; padding: 14px 35px;
+    font-size: 1.1rem; font-weight: bold; border-radius: 12px;
+    cursor: pointer; box-shadow: 0 0 25px rgba(153, 50, 204, 0.4);
+    transition: all 0.3s ease;
+}
+#activate-portal-button:hover { transform: translateY(-3px); box-shadow: 0 0 35px rgba(153, 50, 204, 0.6); }
+
+.error-message { opacity: 0; transition: opacity 0.5s; color: #ffcccc; margin-top: 1rem; }
+.error-message.active { opacity: 1; }
+
+.portal-frame.shake { animation: shake 0.5s ease-in-out; }
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-10px); }
+    40%, 80% { transform: translateX(10px); }
+}
+
+
+/* ================================== */
+/* ٢. تصميم شاشة عالم الأحلام الرومانسي */
+/* ================================== */
+#secret-universe-screen {
+    background: #000;
+    position: relative;
+    z-index: 0;
+}
+
+/* خلفية متدرجة متحركة */
+.dream-gradient-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff0080, #7928ca, #ff0080);
+    background-size: 300% 300%;
+    animation: gradientMove 25s ease infinite alternate;
+    opacity: 0.8;
+    z-index: -1;
+}
+@keyframes gradientMove {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 100% 100%; }
+    100% { background-position: 0% 0%; }
+}
+
+/* حاوية العناصر الرومانسية (قلوب، فراشات، ورود) */
+#romantic-elements-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* العناصر الرومانسية الفردية */
+.romantic-element {
+    position: absolute;
+    color: #ff69b4;
+    font-size: 1.8rem;
+    animation: fallAndFade 15s linear infinite;
+    pointer-events: none;
+    text-shadow: 0 0 10px rgba(255, 105, 180, 0.7);
+}
+.romantic-element.butterfly {
+    font-size: 2rem;
+    color: #ffd700;
+    text-shadow: none;
+    filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.7));
+}
+.romantic-element.rose {
+    font-size: 2.5rem;
+    color: #e74c3c;
+    text-shadow: none;
+    filter: drop-shadow(0 0 8px rgba(231, 76, 60, 0.7));
+}
+
+/* تم تعريف الأنيميشن ده في الـ JS عشان نستخدم 'var(--random-x-offset)' */
+/* @keyframes fallAndFade { ... } */
+
+
+/* المحتوى الأساسي (الصورة والرسالة) */
+.universe-content {
+    position: relative;
+    z-index: 10;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInContent 2s 2s forwards ease-out;
+}
+@keyframes fadeInContent { to { opacity: 1; transform: translateY(0); } }
+
+/* حاوية القلب المتوهج للصورة */
+.glowing-heart-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: 0 auto 2.5rem auto;
+    
+    -webkit-clip-path: path("M150 0 C75 0 0 50 0 120 C0 190 75 250 150 300 C225 250 300 190 300 120 C300 50 225 0 150 0 Z");
+    clip-path: path("M150 0 C75 0 0 50 0 120 C0 190 75 250 150 300 C225 250 300 190 300 120 C300 50 225 0 150 0 Z");
+    
+    background: linear-gradient(45deg, #ff007f, #cc00ff);
+    box-shadow: 0 0 50px rgba(255, 0, 127, 0.8), 0 0 100px rgba(204, 0, 255, 0.6);
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: heartPulseAndGlow 3s infinite alternate ease-in-out;
+    cursor: pointer;
+}
+
+@keyframes heartPulseAndGlow {
+    0% { transform: scale(1); box-shadow: 0 0 50px rgba(255, 0, 127, 0.8), 0 0 100px rgba(204, 0, 255, 0.6); }
+    50% { transform: scale(1.05); box-shadow: 0 0 60px rgba(255, 0, 127, 1), 0 0 120px rgba(204, 0, 255, 0.8); }
+    100% { transform: scale(1); box-shadow: 0 0 50px rgba(255, 0, 127, 0.8), 0 0 100px rgba(204, 0, 255, 0.6); }
+}
+
+.reveal-photo {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+/* تأثير لمعان (Sparkle) حول الصورة عند المرور */
+.sparkle-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.5) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    border-radius: inherit;
+    -webkit-clip-path: inherit;
+    clip-path: inherit;
+}
+.glowing-heart-container:hover .sparkle-overlay {
+    opacity: 1;
+}
+
+
+.universe-title {
+    font-size: 3.5rem; color: #fff; margin-bottom: 1rem;
+    text-shadow: 0 0 25px rgba(255, 255, 255, 0.7);
+}
+.universe-message {
+    font-size: 1.8rem; color: #e0b0ff; max-width: 700px; margin: 0 auto; line-height: 1.6;
+}
+
+/* ================================================== */
+/* === تظبيط جميع الشاشات (Responsiveness) === */
+/* ================================================== */
+
+/* شاشات التابلت */
+@media (max-width: 768px) {
+    .portal-frame { padding: 2rem; }
+    .portal-title { font-size: 1.8rem; }
+    .portal-subtitle { font-size: 1rem; }
+    #secret-key-input, #activate-portal-button { font-size: 1rem; padding: 12px; }
+
+    .glowing-heart-container { width: 250px; height: 250px; }
+    .reveal-photo { width: 200px; height: 200px; }
+    .universe-title { font-size: 2.5rem; }
+    .universe-message { font-size: 1.2rem; }
+}
+
+/* شاشات الموبايل */
+@media (max-width: 480px) {
+    /* السماح بالـ scroll لو الرسالة طويلة */
+    body { overflow-y: auto; }
+    .screen {
+        /* عشان المحتوى ميبدأش من نص الشاشة */
+        align-items: flex-start;
+        padding-top: 5vh; /* مسافة من فوق */
+    }
+    
+    .portal-frame { 
+        padding: 1.5rem; 
+        width: 95%; /* استخدام عرض الشاشة بالكامل تقريباً */
+    }
+    .portal-title { font-size: 1.5rem; }
+    .portal-subtitle { font-size: 0.9rem; }
+    #secret-key-input, #activate-portal-button { font-size: 0.9rem; padding: 10px; }
+
+    .glowing-heart-container { 
+        width: 200px; 
+        height: 200px; 
+        margin-bottom: 1.5rem; 
+    }
+    .reveal-photo { 
+        width: 160px; 
+        height: 160px; 
+    }
+    .universe-title { font-size: 2rem; }
+    .universe-message { 
+        font-size: 1rem; 
+        width: 90%; /* عشان الرسالة متلزقش في الحواف */
+    }
+    
+    /* تصغير العناصر المتساقطة على الموبايل */
+    .romantic-element { font-size: 1.2rem; }
+    .romantic-element.butterfly, .romantic-element.rose { font-size: 1.5rem; }
+}
